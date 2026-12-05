@@ -1,0 +1,43 @@
+:root{--ink:#22233a;--paper:#f4efe6;--card:#fbf8f2;--line:#d9d0c0;--a:#3d4a9e;--r:#b5415f;--mut:#76746c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Cairo',sans-serif;color:var(--ink);min-height:100vh;background:var(--paper);overflow-x:hidden}
+#app{max-width:520px;margin:auto;padding:1.4rem 1.1rem 6rem}
+.login{min-height:92vh;display:flex;flex-direction:column;justify-content:center;gap:1.1rem}
+.logo{width:56px;height:56px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center}
+.logo svg{width:26px;fill:var(--r)}
+h1.brand{font-size:3.4rem;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.sub{color:var(--mut);max-width:30ch}
+.who{display:flex;gap:.6rem;width:100%}
+.who button{flex:1;padding:.9rem;border:1.5px solid var(--ink);border-radius:2px;background:transparent;font:700 1rem 'Cairo';cursor:pointer;transition:.2s}
+.who button.on{background:var(--ink);color:var(--paper)}
+.btn{width:100%;border:1.5px solid var(--ink);padding:.9rem;border-radius:2px;color:var(--paper);font:700 1rem 'Cairo';cursor:pointer;background:var(--ink);transition:.2s}
+.btn:hover{background:var(--a);border-color:var(--a)}
+.btn.soft{background:transparent;color:var(--ink)}
+.btn.soft:hover{background:var(--ink);color:var(--paper)}
+.note{font-size:.82rem;color:var(--mut)}
+.top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:.8rem;border-bottom:2px solid var(--ink);padding-bottom:.5rem}
+.top h2{font-size:1.8rem;font-weight:800}
+.chip{font-weight:700;font-variant-numeric:tabular-nums;color:var(--mut)}
+.prog{height:3px;background:var(--line);margin-bottom:1.6rem}
+.prog b{display:block;height:100%;width:0;background:var(--r);transition:width .6s}
+.card{background:var(--card);border:1.5px solid var(--ink);padding:1.4rem;margin-bottom:1.2rem;box-shadow:5px 5px 0 var(--ink);animation:up .45s both}
+.card:nth-of-type(even){transform:rotate(.25deg)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.tag{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.04em;padding:.1rem .7rem;border:1px solid var(--r);color:var(--r);margin-bottom:.8rem}
+.card.t2 .tag{border-color:var(--a);color:var(--a)}
+.q{font-size:1.25rem;font-weight:700;line-height:1.7;margin-bottom:1rem}
+textarea{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:2px;padding:.8rem 1rem;font:inherit;resize:vertical;background:#fff;outline:0}
+textarea:focus{border-color:var(--ink)}
+.row{display:flex;gap:.6rem;margin-top:.8rem}
+.ans{padding:.8rem 1rem;margin-top:.6rem;line-height:1.8;border-right:4px solid}
+.ans small{display:block;font-weight:700;font-size:.78rem;margin-bottom:.1rem}
+.ans.me{background:#eceef9;border-color:var(--a)}.ans.me small{color:var(--a)}
+.ans.ot{background:#f8e9ed;border-color:var(--r)}.ans.ot small{color:var(--r)}
+.lock{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;border:1.5px dashed var(--mut);color:var(--mut);font-weight:600;margin-top:.6rem}
+.lock svg{width:16px;fill:none;stroke:currentColor;stroke-width:2}
+.reveal{animation:flip .7s both}
+@keyframes flip{from{opacity:0;transform:translateY(-8px);clip-path:inset(0 0 100% 0)}}
+.demo{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:.76rem;padding:.35rem 1rem;z-index:5;white-space:nowrap}
+#toast{position:fixed;bottom:56px;left:50%;transform:translate(-50%,30px);background:var(--r);color:#fff;padding:.6rem 1.2rem;opacity:0;transition:.3s;z-index:9;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.done{text-align:center;padding:2rem 1rem}
